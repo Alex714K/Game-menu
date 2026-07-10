@@ -1,0 +1,58 @@
+[common]
+title = "Моя Игра"
+menu = "Меню"
+settings = "Настройки"
+exit = "Выход"
+back = "Назад"
+save = "Сохранить"
+load = "Загрузить"
+start_game = "Начать игру"
+continue_game = "Продолжить игру"
+
+[menu]
+play = "Играть"
+options = "Настройки"
+quit = "Выйти"
+credits = "Разработчики"
+
+[settings]
+title = "Настройки"
+audio = "Звук"
+video = "Видео"
+gameplay = "Геймплей"
+apply = "Применить"
+apply_and_exit = "Применить и выйти"
+cancel = "Отменить"
+back = "Назад"
+master_volume = "Основная громкость"
+music_volume = "Громкость музыки"
+sfx_volume = "Громкость эффектов"
+language = "Язык"
+fullscreen = "Полный экран"
+aspect_ratio = "Соотношение сторон"
+custom = "Кастомное"
+vsync = "Вертикальная синхронизация"
+show_fps = "Показывать FPS"
+difficulty = "Сложность"
+player_name = "Имя игрока"
+
+[difficulty]
+easy = "Легкая"
+normal = "Нормальная"
+hard = "Сложная"
+impossible = "Невозможная"
+
+[messages]
+welcome = "Добро пожаловать, {}!"
+loading = "Загрузка..."
+saving = "Сохранение..."
+error = "Ошибка: {}"
+confirm_exit = "Вы уверены, что хотите выйти?"
+fps = "FPS: {}"
+volume = "Громкость: {}%"
+
+[gameplay]
+health = "Здоровье: {}/{}"
+score = "Очки: {}"
+level = "Уровень {}"
+time = "Время: {}"

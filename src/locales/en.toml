@@ -1,0 +1,58 @@
+[common]
+title = "My Game"
+menu = "Menu"
+settings = "Settings"
+exit = "Exit"
+back = "Back"
+save = "Save"
+load = "Load"
+start_game = "Start Game"
+continue_game = "Continue Game"
+
+[menu]
+play = "Play"
+options = "Options"
+quit = "Quit"
+credits = "Credits"
+
+[settings]
+title = "Settings"
+audio = "Audio"
+video = "Video"
+gameplay = "Gameplay"
+apply = "Apply"
+apply_and_exit = "Apply and Exit"
+cancel = "Cancel"
+back = "Back"
+master_volume = "Master Volume"
+music_volume = "Music Volume"
+sfx_volume = "SFX Volume"
+language = "Language"
+fullscreen = "Fullscreen"
+aspect_ratio = "Aspect Ratio"
+custom = "Custom"
+vsync = "VSync"
+show_fps = "Show FPS"
+difficulty = "Difficulty"
+player_name = "Player Name"
+
+[difficulty]
+easy = "Easy"
+normal = "Normal"
+hard = "Hard"
+impossible = "Impossible"
+
+[messages]
+welcome = "Welcome, {}!"
+loading = "Loading..."
+saving = "Saving..."
+error = "Error: {}"
+confirm_exit = "Are you sure you want to exit?"
+fps = "FPS: {}"
+volume = "Volume: {}%"
+
+[gameplay]
+health = "Health: {}/{}"
+score = "Score: {}"
+level = "Level {}"
+time = "Time: {}"
