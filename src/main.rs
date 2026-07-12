@@ -4,6 +4,7 @@ mod screen_manager;
 mod screens;
 mod game_settings;
 mod localization;
+mod utils;
 
 fn window_conf() -> macroquad::prelude::Conf {
     macroquad::prelude::Conf {

@@ -1,5 +1,6 @@
 use crate::game_settings::{AspectRatio, GameSettings};
 use crate::screen_manager::GameContext;
+use crate::utils::egui_text::text;
 
 use egui_macroquad::egui;
 use macroquad::input::KeyCode::Escape;
@@ -43,6 +44,7 @@ impl SettingsScreen {
     }
 
     fn main(&mut self, ctx: &mut GameContext) -> SettingsState {
+        const FONT_SIZE: f32 = 22.0;
         // let mut context = context.clone();
         if let None = self.base_language {
             self.base_language = Some(ctx.settings.gameplay.language.clone());
@@ -52,33 +54,34 @@ impl SettingsScreen {
         }
         let mut state = SettingsState::Main;
         egui_macroquad::ui(|egui_ctx| {
-            egui_ctx.set_pixels_per_point(2.25);
-            egui::Window::new(ctx.localization.get("settings.title"))
-                .fixed_size(egui::vec2(screen_width() * 0.25, screen_height()))
+            // egui_ctx.set_pixels_per_point(2.25);
+            egui::Window::new(text(ctx.localization.get("settings.title"), FONT_SIZE))
+                .fixed_size(egui::vec2(screen_width() * 0.75, screen_height()))
                 .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
                 .collapsible(false)
                 .resizable(false)
                 .show(egui_ctx, |ui| {
                     // Делаем разметку по вкладкам (Tabs)
-                    ui.heading(ctx.localization.get("settings.language"));
+                    ui.heading(text(ctx.localization.get("settings.language"), FONT_SIZE));
                     ui.horizontal(|ui| {
-                        ui.selectable_value(&mut ctx.settings.gameplay.language, "ru".to_string(), "Русский").clicked().then(|| ctx.localization.set_locale(&ctx.settings.gameplay.language));
-                        ui.selectable_value(&mut ctx.settings.gameplay.language, "en".to_string(), "English").clicked().then(|| ctx.localization.set_locale(&ctx.settings.gameplay.language));
+                        const LANG_FONT_SIZE: f32 = 20.0;
+                        ui.selectable_value(&mut ctx.settings.gameplay.language, "ru".to_string(), text("Русский".to_string(), LANG_FONT_SIZE)).clicked().then(|| ctx.localization.set_locale(&ctx.settings.gameplay.language));
+                        ui.selectable_value(&mut ctx.settings.gameplay.language, "en".to_string(), text("English".to_string(),  LANG_FONT_SIZE)).clicked().then(|| ctx.localization.set_locale(&ctx.settings.gameplay.language));
                     });
 
                     ui.separator();
-                    ui.heading(ctx.localization.get("settings.audio"));
+                    ui.heading(text(ctx.localization.get("settings.audio"), FONT_SIZE));
 
                     ui.horizontal(|ui| {
-                        ui.label(ctx.localization.get("settings.master_volume"));
+                        ui.label(text(ctx.localization.get("settings.master_volume"), FONT_SIZE));
                         ui.add(egui::Slider::new(&mut ctx.settings.audio.master_volume, 0.0..=1.0).custom_formatter(|v, _| format!("{:.0}%", v * 100.0)));
                     });
 
                     ui.separator();
-                    ui.heading(ctx.localization.get("settings.video"));
+                    ui.heading(text(ctx.localization.get("settings.video"), FONT_SIZE));
 
                     let binding = ctx.localization.get("settings.custom");
-                    ui.label(ctx.localization.get("settings.aspect_ratio"));
+                    ui.label(text(ctx.localization.get("settings.aspect_ratio"), FONT_SIZE));
                     egui::ComboBox::from_id_salt("aspect_ratio_drop") // Уникальный ID для этого списка
                         .selected_text(match ctx.settings.video.aspect_ratio {
                             AspectRatio::SixteenNine => "16:9",
@@ -94,23 +97,23 @@ impl SettingsScreen {
                             ui.selectable_value(&mut ctx.settings.video.aspect_ratio, AspectRatio::FourThree, "4:3");
                         });
 
-                    if ui.checkbox(&mut ctx.settings.video.fullscreen, ctx.localization.get("settings.fullscreen")).changed() {
+                    if ui.checkbox(&mut ctx.settings.video.fullscreen, text(ctx.localization.get("settings.fullscreen"), FONT_SIZE)).changed() {
                         macroquad::prelude::set_fullscreen(ctx.settings.video.fullscreen);
                     }
-                    if ui.checkbox(&mut ctx.settings.video.vsync, ctx.localization.get("settings.vsync") + ": Not implemented").changed() {
+                    if ui.checkbox(&mut ctx.settings.video.vsync, text(ctx.localization.get("settings.vsync") + ": Not implemented", FONT_SIZE)).changed() {
                         // VSync setting changed, but not implemented yet.
                     }
 
                     ui.add_space(20.0); // Отступ вниз
 
                     // Кнопка сохранения во всю ширину окна
-                    if ui.add(egui::Button::new(ctx.localization.get("settings.apply_and_exit")).min_size(egui::vec2(screen_width() * 0.1, screen_height() * 0.03))).clicked() {
+                    if ui.add(egui::Button::new(text(ctx.localization.get("settings.apply_and_exit"), FONT_SIZE)).min_size(egui::vec2(screen_width() * 0.1, screen_height() * 0.03))).clicked() {
                         ctx.settings.save();
                         ctx.settings = ctx.settings.clone();
                         ctx.localization.set_locale(&ctx.settings.gameplay.language);
                         state = SettingsState::Back;
                     }
-                    if ui.add(egui::Button::new(ctx.localization.get("settings.back")).min_size(egui::vec2(screen_width() * 0.05, screen_height() * 0.03))).clicked() {
+                    if ui.add(egui::Button::new(text(ctx.localization.get("settings.back"), FONT_SIZE)).min_size(egui::vec2(screen_width() * 0.05, screen_height() * 0.03))).clicked() {
                         // Revert language change if back is pressed
                         if let Some(language) = self.base_language.clone() {
                             ctx.localization.set_locale(&language);
